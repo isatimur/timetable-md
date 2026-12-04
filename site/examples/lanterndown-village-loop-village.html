@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" class="theme-village">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterndown Village Bus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:10mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdad4;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:36px;padding:36px 16px}
+ol,ul{list-style:none}
+.sheet{--ink:#14161a;--paper:#fff;--accent:#c4161c;--muted:#666a72;--rule:#d9dbe0;--line:var(--accent);--band:#f4f5f7;--lw:.34em;
+  position:relative;flex:none;width:var(--sw);min-height:var(--sh);padding:var(--m);display:flex;flex-direction:column;
+  font-size:10pt;line-height:1.25;color:var(--ink);background:var(--paper);overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.16)}
+.sheet.wk{height:var(--sh)}
+.fitbox{font-size:calc(1em * var(--scale,1))}
+.hd{flex:none}
+.title{font-weight:700}
+.dot{display:block;flex:none;width:var(--ds,.95em);height:var(--ds,.95em);border-radius:50%;background:var(--paper);border:.2em solid var(--line);z-index:1}
+.ic{--ds:1.3em}
+.fn{font-size:.62em;font-weight:700;vertical-align:super;line-height:0;margin-inline-start:.18em;letter-spacing:.02em}
+/* line diagram, across */
+.strip{display:flex;position:relative;margin-top:1.3em}
+.strip .st{flex:1 1 0;min-width:0;position:relative;padding:1.75em .2em 0;text-align:center;font-size:.8em;line-height:1.15}
+.strip .st::before{content:"";position:absolute;top:.55em;inset-inline:0;height:var(--lw);margin-top:calc(var(--lw) / -2);background:var(--line)}
+.strip .st:first-child::before{inset-inline-start:50%}
+.strip .st:last-child::before{inset-inline-end:50%}
+.strip .st .dot{position:absolute;left:50%;top:.55em;margin:calc(var(--ds,.95em) / -2) 0 0 calc(var(--ds,.95em) / -2)}
+.strip .conn{display:block;margin-top:.25em;font-size:.86em;color:var(--muted)}
+.strip.dense .st{font-size:.68em}
+.strip.loop{padding-top:1.1em}
+.strip.loop::before{content:"";position:absolute;top:0;inset-inline:calc(50% / var(--n));height:1.1em;border:var(--lw) solid var(--line);border-bottom:0;border-radius:1em 1em 0 0;opacity:.9}
+/* line diagram, down */
+.strip.v{flex-direction:column;margin-top:1em}
+.strip.v .st{display:flex;align-items:center;flex-wrap:wrap;gap:0 .75em;padding:.62em 0;text-align:start;font-size:1em}
+.strip.v .st::before{inset-inline:auto;inset-inline-start:calc(var(--ds,.95em) / 2);top:0;bottom:0;width:var(--lw);height:auto;margin:0 0 0 calc(var(--lw) / -2)}
+.strip.v .st:first-child::before{top:50%;inset-inline-start:calc(var(--ds,.95em) / 2)}
+.strip.v .st:last-child::before{bottom:50%;inset-inline-end:auto}
+.strip.v .st .dot{position:relative;left:auto;top:auto;margin:0}
+.strip.v .st .nm{flex:1 1 0;min-width:0}
+.strip.v .conn{flex-basis:100%;margin:0 0 0 calc(var(--ds,.95em) + .75em);font-size:.8em}
+.strip.v.loop{padding-top:0}
+.strip.v.loop::before{display:none}
+/* the table */
+.tbl{break-inside:avoid;margin-top:1.4em}
+.tbl:first-of-type{margin-top:.4em}
+.tbl-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .9em;margin-bottom:.55em}
+.tbl-name{font-size:1.25em;line-height:1.15}
+.tbl-days,.tbl-dir,.tbl-part{font-size:.9em;color:var(--muted)}
+.tt-wrap{overflow:hidden}
+.tt{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums lining-nums}
+.tt{width:100%}
+.tt thead th{padding-block:.2em}
+.tt th,.tt td{padding:.3em .62em;font-weight:400}
+.tt .stop{position:relative;text-align:start;white-space:nowrap;padding-inline:2.1em 1.3em}
+.tt .stop::before{content:"";position:absolute;inset-inline-start:.78em;top:0;bottom:0;width:var(--lw);margin-inline-start:calc(var(--lw) / -2);background:var(--line)}
+.tt tbody tr:first-child .stop::before{top:50%}
+.tt tbody tr:last-child .stop::before{bottom:50%}
+.tt .stop .dot{position:absolute;inset-inline-start:.78em;top:50%;margin-top:calc(var(--ds,.95em) / -2);margin-inline-start:calc(var(--ds,.95em) / -2)}
+.tt .stop .conn{margin-inline-start:.7em;font-size:.78em;color:var(--muted)}
+.tt .corner,.tt .stop{width:1%}
+.tt thead th{text-align:center;font-size:.8em;white-space:nowrap}
+.tt td.t{text-align:center;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.tt td.t.none{color:var(--muted)}
+.tt td.t.pm .v{font-weight:700}
+.tt td.every{text-align:center;padding:.5em .15em;width:2.6em}
+.tt td.every span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:.78em;letter-spacing:.03em}
+/* notes, footer */
+.notes{margin-top:1.5em;font-size:.82em;break-inside:avoid}
+.notes h3{font-size:1em;margin-bottom:.45em}
+.notes ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:.35em 1.8em}
+.notes li{display:flex;gap:.6em;align-items:baseline}
+.notes .key{font-weight:700;min-width:.7em;text-align:center}
+.ft{margin-top:auto;padding-top:1.4em;font-size:.82em;color:var(--muted)}
+/* week grid */
+.wk-fit{flex:1 1 auto;min-height:0;margin-top:1em;overflow:hidden}
+.wk-grid{width:100%;height:100%;border-collapse:separate;border-spacing:0}
+.wk-grid th,.wk-grid td{padding:.35em .55em;vertical-align:middle}
+.wk-grid .day{text-align:center;white-space:nowrap}
+.wk-grid .slot{white-space:nowrap;text-align:start}
+.wk-grid .slot .lab{display:block;font-weight:700}
+.wk-grid .slot .tm{display:block;font-size:.78em;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tone-0{--tone:var(--t0)}.tone-1{--tone:var(--t1)}.tone-2{--tone:var(--t2)}.tone-3{--tone:var(--t3)}.tone-4{--tone:var(--t4)}.tone-5{--tone:var(--t5)}.tone-6{--tone:var(--t6)}.tone-7{--tone:var(--t7)}
+.wk-grid .les{text-align:center;background:var(--tone,var(--band))}
+.wk-grid .les .sub{display:block;font-weight:700;line-height:1.15}
+.wk-grid .les .det{display:block;font-size:.76em;opacity:.78;margin-top:.15em}
+.wk-grid .brk-cell{text-align:center;letter-spacing:.08em;font-size:.82em}
+.wk-grid .brk .slot{opacity:.8}
+.wk-grid tr{break-inside:avoid}
+.pm{font-weight:700}
+/* pocket fold-out */
+.sheet.pocket{display:grid;grid-template-columns:repeat(3,1fr);padding:0;height:var(--sh);break-after:page;overflow:hidden}
+.panel{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:var(--pm);font-size:9pt}
+.panel .strip.v{font-size:1.12em}
+.panel .strip.v .st{padding:.95em 0}
+.panel .tt th,.panel .tt td{padding-block:.62em}
+.panel .fitbox{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.panel .tt-wrap{overflow:visible;font-size:.94em}
+.panel .tt{width:100%}
+.panel .ft{padding-top:1em}
+.panel .tbl{margin-top:.8em}
+.panel+.panel::before,.panel+.panel::after{content:"";position:absolute;inset-inline-start:0;width:0;height:3.5mm;border-inline-start:.25mm solid rgba(0,0,0,.45)}
+.panel+.panel::before{top:0}
+.panel+.panel::after{bottom:0}
+.contents{margin-top:1.2em;font-size:.9em}
+.contents h3{font-size:.95em;margin-bottom:.4em}
+.contents li{padding:.3em 0;border-top:.2mm solid var(--rule)}
+.contents li strong{font-weight:700;display:block}
+.contents li span{color:var(--muted)}
+/* preview */
+.previews{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;align-items:flex-start}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview .sheet{zoom:.42}
+.preview .pages{display:flex;flex-direction:column;gap:30px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{background:none}
+  body{padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;width:auto;min-height:0;padding:0}
+  .sheet.wk{height:calc(var(--sh) - 2 * var(--m) - 1mm)}
+  .sheet.pocket{width:var(--sw);height:var(--sh)}
+  .sheet+.sheet{break-before:page}
+}
+
+.theme-village{--ink:#14281f;--paper:#fffef8;--accent:#1c6b49;--muted:#4f6a5c;--rule:#d5e3d6;--line:#1c6b49;--band:#e8f3e3;--lw:.5em;--sun:#ffc928;
+  --t0:#d6efd9;--t1:#ffe7a8;--t2:#d3e8fb;--t3:#ffd6d0;--t4:#e6dcf6;--t5:#ccefef;--t6:#ffd9ea;--t7:#e8ecd0;
+  background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible","Trebuchet MS","Segoe UI",Arial,"Noto Sans Hebrew","Noto Sans Arabic",sans-serif}
+.theme-village .hd{padding-bottom:1em}
+.theme-village .kicker{display:inline-block;background:var(--sun);color:var(--ink);font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:800;font-size:1.05em;padding:.3em .9em;border-radius:99em;margin-bottom:.7em;transform:rotate(-1.5deg);box-shadow:0 .25em 0 var(--accent)}
+.theme-village .title{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:800;font-size:3.5em;line-height:.96;letter-spacing:-.025em;color:var(--accent);font-variation-settings:"opsz" 96}
+.theme-village .strip{margin-top:1.6em;padding:1.1em .6em .8em;background:var(--band);border-radius:5mm}
+.theme-village .strip .st{font-weight:700;font-size:.9em;font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif}
+.theme-village .strip.v{padding:.7em 1em}
+.theme-village .strip .st::before{border-radius:99em}
+.theme-village .strip.loop{padding-top:1.7em}
+.theme-village .strip.loop::before{top:.5em}
+.theme-village .dot{background:var(--sun);border:.24em solid var(--accent)}
+.theme-village .ic .dot{background:#fff;border-width:.3em;box-shadow:0 0 0 .2em var(--sun)}
+.theme-village .strip .conn{color:var(--accent);font-weight:700;font-family:"Atkinson Hyperlegible",sans-serif}
+.theme-village .tbl{margin-top:1.7em}
+.theme-village .tbl-hd{margin:0;padding:.55em 1em;background:var(--accent);color:#fff;border-radius:5mm 5mm 0 0;align-items:center}
+.theme-village .tbl-name{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:800;font-size:1.4em}
+.theme-village .tbl-name .fn{color:var(--sun)}
+.theme-village .tbl-days,.theme-village .tbl-dir,.theme-village .tbl-part{color:#fff;font-size:1em;background:#ffffff26;padding:.1em .7em;border-radius:99em;font-weight:700}
+.theme-village .tbl-days{margin-inline-start:auto;background:var(--sun);color:var(--ink)}
+.theme-village .tt-wrap{border:.6mm solid var(--accent);border-top:0;border-radius:0 0 5mm 5mm;background:#fff;padding:.4em .5em .5em}
+.theme-village .tt{font-size:1.18em;border-spacing:0 .15em}
+.theme-village .tt th.stop{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:700;font-size:1.02em;border-radius:99em 0 0 99em}
+.theme-village .tt tbody tr:nth-child(odd) th,.theme-village .tt tbody tr:nth-child(odd) td{background:var(--band)}
+.theme-village .tt tbody tr:nth-child(odd) td:last-child{border-radius:0 99em 99em 0}
+.theme-village .tt tbody tr:nth-child(odd) th.stop{border-radius:99em 0 0 99em}
+.theme-village .tt td.t{padding-inline:.95em;font-weight:400}
+.theme-village .tt td.t.pm .v{font-weight:700}
+.theme-village .tt td.t.none{color:#9db3a5}
+.theme-village .tt thead th{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent);font-size:.85em}
+.theme-village .tt td.every{background:var(--sun)!important;color:var(--ink);font-weight:700;border-radius:99em}
+.theme-village .fn{color:#c0392b;font-weight:800}
+.theme-village .tbl-name .fn{color:var(--sun)}
+.theme-village .tt .stop .conn{font-weight:700;color:var(--accent)}
+.theme-village .notes{margin-top:1.7em;padding:1em 1.2em;background:var(--band);border-radius:5mm;font-size:.95em}
+.theme-village .notes h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1em}
+.theme-village .notes .key{background:var(--sun);color:var(--ink);border-radius:50%;min-width:1.6em;height:1.6em;display:grid;place-items:center;font-weight:800}
+.theme-village .ft{font-weight:700;color:var(--accent);font-size:.95em}
+.theme-village .panel .tt{font-size:1em}
+.theme-village .panel .tt td.t{padding-inline:.6em}
+.theme-village .contents li{border-top:.4mm dashed var(--accent)}
+.theme-village .contents li strong{font-family:"Bricolage Grotesque",sans-serif}
+.theme-village .wk-grid{border-spacing:.8mm}
+.theme-village .wk-grid thead th{background:var(--accent);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;border-radius:3mm}
+.theme-village .wk-grid th.slot{background:var(--sun);border-radius:3mm}
+.theme-village .wk-grid th.slot .tm{color:var(--ink)}
+.theme-village .wk-grid .les{border-radius:3mm;font-weight:700}
+.theme-village .wk-grid .free{background:var(--band);border-radius:3mm}
+.theme-village .wk-grid .brk .slot{background:var(--band)}
+.theme-village .wk-grid .brk-cell{background:var(--accent);color:#fff;border-radius:99em;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-village" style="--sw:297mm;--sh:210mm;--m:10mm">
+<header class="hd"><p class="kicker" dir="auto">Route 12</p><h1 class="title" dir="auto">Lanterndown Village Bus</h1><ol class="strip loop" style="--n:7"><li class="st"><i class="dot"></i><span class="nm" dir="auto">The Green</span></li><li class="st"><i class="dot"></i><span class="nm" dir="auto">Mill Lane</span></li><li class="st"><i class="dot"></i><span class="nm" dir="auto">Church Corner</span></li><li class="st"><i class="dot"></i><span class="nm" dir="auto">Hillside Farm Shop</span></li><li class="st"><i class="dot"></i><span class="nm" dir="auto">School Gate</span></li><li class="st"><i class="dot"></i><span class="nm" dir="auto">Village Hall</span></li><li class="st ic"><i class="dot"></i><span class="nm" dir="auto">Post Office</span><span class="conn" dir="auto">Coach to the market town</span></li></ol></header>
+<section class="tbl"><header class="tbl-hd"><h2 class="tbl-name" dir="auto">Monday to Friday</h2><p class="tbl-days" dir="auto">Clockwise, once an hour</p></header><div class="tt-wrap fitbox" data-fit="w"><table class="tt"><thead><tr><th class="corner"></th><th scope="col" dir="auto">School</th><th scope="col" dir="auto"></th><th></th><th scope="col" dir="auto"></th><th scope="col" dir="auto">School</th></tr></thead><tbody><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">The Green</span></th><td class="t"><span class="v">7:30</span></td><td class="t"><span class="v">9:10</span></td><td class="every" rowspan="8"><span dir="auto">then every 60 minutes until <span class="pm">3:10</span></span></td><td class="t pm"><span class="v">3:10</span></td><td class="t pm"><span class="v">4:10</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Mill Lane</span></th><td class="t"><span class="v">7:34</span></td><td class="t"><span class="v">9:14</span></td><td class="t pm"><span class="v">3:14</span></td><td class="t pm"><span class="v">4:14</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Church Corner</span></th><td class="t"><span class="v">7:38</span></td><td class="t"><span class="v">9:18</span></td><td class="t pm"><span class="v">3:18</span></td><td class="t pm"><span class="v">4:18</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Hillside Farm Shop</span><sup class="fn">a</sup></th><td class="t"><span class="v">7:43</span><sup class="fn">a</sup></td><td class="t"><span class="v">9:23</span><sup class="fn">a</sup></td><td class="t pm"><span class="v">3:23</span><sup class="fn">a</sup></td><td class="t pm"><span class="v">4:23</span><sup class="fn">a</sup></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">School Gate</span></th><td class="t"><span class="v">7:47</span><sup class="fn">b</sup></td><td class="t"><span class="v">9:27</span></td><td class="t pm"><span class="v">3:27</span></td><td class="t pm"><span class="v">4:27</span><sup class="fn">b</sup></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Village Hall</span></th><td class="t"><span class="v">7:51</span></td><td class="t"><span class="v">9:31</span></td><td class="t pm"><span class="v">3:31</span></td><td class="t pm"><span class="v">4:31</span></td></tr><tr><th scope="row" class="stop ic"><i class="dot"></i><span class="nm" dir="auto">Post Office</span><span class="conn" dir="auto">Coach to the market town</span></th><td class="t"><span class="v">7:55</span></td><td class="t"><span class="v">9:35</span></td><td class="t pm"><span class="v">3:35</span></td><td class="t pm"><span class="v">4:35</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">The Green</span></th><td class="t"><span class="v">7:59</span></td><td class="t"><span class="v">9:39</span></td><td class="t pm"><span class="v">3:39</span></td><td class="t pm"><span class="v">4:39</span></td></tr></tbody></table></div></section>
+<section class="tbl"><header class="tbl-hd"><h2 class="tbl-name" dir="auto">Saturday<sup class="fn">c</sup></h2><p class="tbl-days" dir="auto">Clockwise, every two hours</p></header><div class="tt-wrap fitbox" data-fit="w"><table class="tt"><tbody><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">The Green</span></th><td class="t"><span class="v">8:10</span></td><td class="every" rowspan="8"><span dir="auto">then every 120 minutes until <span class="pm">4:10</span></span></td><td class="t pm"><span class="v">4:10</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Mill Lane</span></th><td class="t"><span class="v">8:14</span></td><td class="t pm"><span class="v">4:14</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Church Corner</span></th><td class="t"><span class="v">8:18</span></td><td class="t pm"><span class="v">4:18</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Hillside Farm Shop</span><sup class="fn">a</sup></th><td class="t"><span class="v">8:23</span><sup class="fn">a</sup></td><td class="t pm"><span class="v">4:23</span><sup class="fn">a</sup></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">School Gate</span></th><td class="t"><span class="v">8:27</span></td><td class="t pm"><span class="v">4:27</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">Village Hall</span></th><td class="t"><span class="v">8:31</span></td><td class="t pm"><span class="v">4:31</span></td></tr><tr><th scope="row" class="stop ic"><i class="dot"></i><span class="nm" dir="auto">Post Office</span><span class="conn" dir="auto">Coach to the market town</span></th><td class="t"><span class="v">8:35</span></td><td class="t pm"><span class="v">4:35</span></td></tr><tr><th scope="row" class="stop"><i class="dot"></i><span class="nm" dir="auto">The Green</span></th><td class="t"><span class="v">8:39</span></td><td class="t pm"><span class="v">4:39</span></td></tr></tbody></table></div></section>
+<aside class="notes"><h3>Notes</h3><ul><li><span class="key">a</span><span dir="auto">Request stop. Ring the bell, or wave to the driver.</span></li><li><span class="key">b</span><span dir="auto">School days only.</span></li><li><span class="key">c</span><span dir="auto">The Thursday bus waits at the Post Office for the coach.</span></li></ul></aside>
+<footer class="ft" dir="auto">No buses on Sundays or bank holidays. Ring the bell once, a stop before yours.</footer>
+</article>
+<script>(function(){function fit(){var bad=0,min=1;document.querySelectorAll('body [data-fit]').forEach(function(el){var s=1;el.style.setProperty('--scale','1');function over(){return el.scrollWidth>el.clientWidth+1||(el.getAttribute('data-fit')==='box'&&el.scrollHeight>el.clientHeight+1);}while(over()&&s>0.5){s=Math.round((s-0.02)*100)/100;el.style.setProperty('--scale',String(s));}el.setAttribute('data-scale',String(s));if(s<min)min=s;if(over())bad++;});var d=document.documentElement;d.setAttribute('data-min-scale',String(min));d.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

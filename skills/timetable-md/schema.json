@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/timetable-md/main/schema/timetable-md.schema.json",
+  "title": "Timetable MD document",
+  "description": "A route timetable (stops down, trips across) or a week timetable (days across, periods down). Write it as YAML or JSON.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The headline, such as the name of the line or the class." },
+    "kicker": { "type": "string", "maxLength": 60, "description": "A short label above the title: a season, a route number, a term." },
+    "footer": { "type": "string", "maxLength": 160, "description": "One line at the foot of the sheet." },
+    "mode": { "enum": ["route", "week"], "default": "route", "description": "route: stops down, trips across. week: days across, periods down." },
+    "theme": { "enum": ["rail", "enamel", "harbour", "village", "class"], "default": "rail" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "orientation": { "enum": ["landscape", "portrait"], "default": "landscape" },
+    "format": { "enum": ["sheet", "pocket"], "default": "sheet", "description": "pocket: three folded panels on one sideways sheet (route mode)." },
+    "clock": { "enum": ["24h", "12h"], "default": "24h", "description": "12h shows 7:10 and sets PM times in bold. Times in the file are always 24-hour." },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Override the small words the engine adds.",
+      "properties": {
+        "every": { "type": "string", "maxLength": 80, "description": "Use {n} for the minutes." },
+        "notes": { "type": "string", "maxLength": 80 },
+        "contents": { "type": "string", "maxLength": 80 },
+        "part": { "type": "string", "maxLength": 80, "description": "Use {i} and {n}." }
+      }
+    },
+    "loop": { "type": "boolean", "default": false, "description": "Route mode: a circular line. Repeat the first stop at the end." },
+    "compress": { "type": "boolean", "default": true, "description": "Route mode: show regular runs as \"then every N minutes until\"." },
+    "stops": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 40,
+      "description": "Route mode: the stops in order, shared by every timetable.",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1, "maxLength": 60 },
+          {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "note": { "type": "string", "pattern": "^[a-z]+$", "description": "Footnote letters." },
+              "connects": { "type": "string", "maxLength": 60, "description": "An interchange, such as \"Bus 4\"." }
+            }
+          }
+        ]
+      }
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]$" },
+      "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "description": "Route mode: footnote letter to text."
+    },
+    "timetables": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "Route mode: one table for each service day group and direction.",
+      "items": {
+        "type": "object",
+        "required": ["name", "trips"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "days": { "type": "string", "maxLength": 80 },
+          "direction": { "type": "string", "maxLength": 80 },
+          "reverse": { "type": "boolean", "description": "Use the shared stops in reverse order." },
+          "stops": { "type": "array", "minItems": 2, "maxItems": 40, "description": "Stops for this table only." },
+          "note": { "type": "string", "pattern": "^[a-z]+$" },
+          "trips": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 80,
+            "items": {
+              "oneOf": [
+                { "type": "array", "description": "One time for each stop: \"07:35\", \"07:35^a\" or \"-\"." },
+                {
+                  "type": "object",
+                  "required": ["times"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "times": { "type": "array" },
+                    "label": { "type": "string", "maxLength": 12 },
+                    "note": { "type": "string", "pattern": "^[a-z]+$" },
+                    "every": { "type": "integer", "minimum": 1, "maximum": 720, "description": "Repeat this trip every N minutes." },
+                    "until": { "type": "string", "pattern": "^\\d{1,2}:[0-5]\\d$", "description": "Time of the last trip at its first stop." }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 14,
+      "description": "Week mode: the days across the top.",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1, "maxLength": 60 },
+          { "type": "object", "required": ["name"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "short": { "type": "string", "maxLength": 12 } } }
+        ]
+      }
+    },
+    "periods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "description": "Week mode: the rows, top to bottom.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": ["string", "integer"] },
+          "time": { "type": "string", "description": "HH:MM-HH:MM in 24-hour time." },
+          "break": { "type": "boolean" },
+          "lessons": {
+            "type": "array",
+            "description": "One entry for each day: a subject, \"-\" for a free period, or { subject, room, teacher, span }."
+          }
+        }
+      }
+    }
+  }
+}

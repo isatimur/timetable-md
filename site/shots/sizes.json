@@ -1,0 +1,22 @@
+{
+  "rail": {
+    "width": 1684,
+    "height": 1191
+  },
+  "enamel": {
+    "width": 1684,
+    "height": 1479
+  },
+  "harbour": {
+    "width": 1684,
+    "height": 1988
+  },
+  "village": {
+    "width": 1684,
+    "height": 1648
+  },
+  "class": {
+    "width": 1684,
+    "height": 1191
+  }
+}

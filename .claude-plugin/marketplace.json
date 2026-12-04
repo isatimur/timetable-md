@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "timetable-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a list of stops and times into a timetable people can read at a glance. Install via /plugin marketplace add isatimur/timetable-md or npx skills add isatimur/timetable-md.",
+  "plugins": [
+    {
+      "name": "timetable-md",
+      "source": "./",
+      "description": "timetable-md skill: stops and times → YAML → validate → theme previews → one print-ready HTML timetable.",
+      "homepage": "https://isatimur.github.io/timetable-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

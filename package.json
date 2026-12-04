@@ -1,0 +1,51 @@
+{
+  "name": "timetable-md",
+  "version": "0.1.0",
+  "description": "Turn a list of stops and times into a timetable people can read at a glance. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "timetable-md": "cli/timetable-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "timetable",
+    "schedule",
+    "printable",
+    "transit",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/timetable-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/timetable-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/timetable-md/issues"
+  },
+  "license": "MIT"
+}

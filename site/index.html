@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timetable MD · Turn a list of stops and times into a timetable people can read at a glance.</title>
+<meta name="description" content="Turn a list of stops and times into a timetable people can read at a glance. An open-source agent skill and zero-dependency Node CLI for bus, tram, ferry and rail timetables and school weeks.">
+<link rel="canonical" href="https://isatimur.github.io/timetable-md/">
+<meta name="theme-color" content="#0d1210">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Timetable MD">
+<meta property="og:description" content="Turn a list of stops and times into a timetable people can read at a glance.">
+<meta property="og:url" content="https://isatimur.github.io/timetable-md/">
+<meta property="og:image" content="https://isatimur.github.io/timetable-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Timetable MD: a ferry timetable, a school week and a pocket rail fold-out, rendered by the engine.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="timetable-md home">timetable-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/timetable-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Timetable MD · open-source agent skill</p>
+        <h1>Turn a list of stops and times into a timetable people can <em>read at a glance.</em></h1>
+        <p class="lede">Tell your coding agent about your route or your school week. It writes a short YAML file, checks every time, and renders a page you can print, pin up or fold into a pocket.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/timetable-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/timetable-md</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="h2" href="examples/brindle-hill-year-8-class.html"><img src="shots/class.jpg" width="1684" height="1191" alt="A school week timetable in the class theme: pastel subject cells, a double science lesson and a marker-pen headline"></a>
+        <a class="h1" href="examples/selkie-island-ferry-harbour.html"><img src="shots/harbour.jpg" width="1684" height="2057" alt="A ferry timetable in the harbour theme: a dashed sailing route, four tables with footnote letters and an every-hour run"></a>
+        <a class="h3" href="examples/kestrel-peak-rack-railway-rail.html"><img src="shots/rail.jpg" width="1684" height="1191" alt="A pocket fold-out for a mountain railway in the rail theme: a cover with the line diagram, then the way up and the way down"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="What a timetable can hold">
+    <ul class="wrap">
+      <li>Footnote letters</li>
+      <li>Every 30 minutes</li>
+      <li>Line diagram</li>
+      <li>Bold PM times</li>
+      <li>Pocket fold-out</li>
+      <li>School week grid</li>
+      <li>Right to left</li>
+    </ul>
+  </div>
+
+  <section id="how" class="paper" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <blockquote class="ask">“Make a pocket timetable for our island ferry. Two directions, winter times, and the Skerry Rock stop on request.”</blockquote>
+      <ol class="steps">
+        <li>
+          <h3>Describe</h3>
+          <p>Your agent asks for the stops, the times and the notes. It writes them as a short YAML file. It never invents a time.</p>
+<pre class="code">stops:
+  - Port Selkie
+  - name: Skerry Rock
+    note: a
+  - Brae Head
+trips:
+  - [07:10, "-", 07:40]
+  - every: 60
+    until: "16:00"
+    times: [10:00, 10:15, 10:30]</pre>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>The engine checks that times increase along every trip, that every trip has a time for every stop, and that every footnote is defined.</p>
+<pre class="code">error: ferry.yaml: 1 problem
+  - timetables[0].trips[1]:
+    times must increase along a
+    trip: 09:00 at "Skerry Rock"
+    is earlier than 09:10 at
+    "Port Selkie"</pre>
+        </li>
+        <li>
+          <h3>Print</h3>
+          <p>You pick a theme from a side-by-side preview. The agent renders one HTML file. Print it, save it as PDF, or fold it.</p>
+<pre class="code">npx github:isatimur/timetable-md \
+  render ferry.yaml \
+  --theme harbour --pocket</pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">What is in a timetable</h2>
+      <ul class="facts">
+        <li><b>Stops down, trips across.</b> The layout riders know, with a line diagram strip that shows interchanges and loops.</li>
+        <li><b>Regular runs, compressed.</b> “Then every 30 minutes until 4:00 pm” instead of twenty columns of times.</li>
+        <li><b>Footnotes by letter.</b> Calls on request. School days only. Each letter sits on a stop, a time or a trip.</li>
+        <li><b>12-hour or 24-hour.</b> PM times set in bold, the way printed timetables do it.</li>
+        <li><b>A school week too.</b> Days across, periods down, double lessons, breaks and a tint for every subject.</li>
+        <li><b>Any script.</b> User text is escaped, and Arabic or Hebrew timetables run right to left.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" class="paper" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Each theme has its own type, colour and layout. Every image here is real output from the engine. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/selkie-island-ferry-harbour.html"><img src="shots/harbour.jpg" width="1684" height="2057" loading="lazy" alt="Harbour theme: a ferry notice with a dashed sailing route, a brass ship's wheel and small-cap serif headings"></a>
+          <figcaption><b>harbour</b> Sea-chart navy, brass and signal red. For ferries and island boats.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/kestrel-peak-rack-railway-rail.html"><img src="shots/rail.jpg" width="1684" height="1191" loading="lazy" alt="Rail theme: a pocket fold-out with black table bars, one signal red and condensed stop names"></a>
+          <figcaption><b>rail</b> Swiss precision: black bars, one red, hairline rules. Shown as a pocket fold-out.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/flower-valley-tram-enamel.html"><img src="shots/enamel.jpg" width="1684" height="1508" loading="lazy" alt="Enamel theme: a right-to-left Hebrew tram timetable on a deep blue enamel board with a thick red line"></a>
+          <figcaption><b>enamel</b> City enamel sign: deep blue boards, a thick red line. Shown right to left, in Hebrew.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/lanterndown-village-loop-village.html"><img src="shots/village.jpg" width="1684" height="1648" loading="lazy" alt="Village theme: a circular village bus timetable with a yellow route badge, green boards and rounded rows"></a>
+          <figcaption><b>village</b> Large friendly type, sunny yellow and bus green. Easy at arm’s length.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/brindle-hill-year-8-class.html"><img src="shots/class.jpg" width="1684" height="1191" loading="lazy" alt="Class theme: a school week grid with pastel subject cells and thick ink outlines"></a>
+          <figcaption><b>class</b> Planner for the classroom wall: pastel tints, thick outlines, a marker headline.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="board-sec" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/timetable-md
+/plugin install timetable-md@timetable-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/timetable-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/timetable-md render ferry.yaml --out ferry.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="paper" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Five invented timetables, with invented places. Each one opens as the page the engine made.</p>
+      <ul class="examples">
+        <li><a href="examples/selkie-island-ferry-harbour.html"><span class="kind">Ferry</span><b>Selkie Island Ferry</b><span>Two directions, footnotes, hourly runs.</span></a></li>
+        <li><a href="examples/lanterndown-village-loop-village.html"><span class="kind">Bus loop</span><b>Lanterndown Village Bus</b><span>A circular route with a request stop.</span></a></li>
+        <li><a href="examples/kestrel-peak-rack-railway-rail.html"><span class="kind">Railway</span><b>Kestrel Peak Railway</b><span>A mountain line as a pocket fold-out.</span></a></li>
+        <li><a href="examples/brindle-hill-year-8-class.html"><span class="kind">School</span><b>Year 8, Class 8B</b><span>A week grid with double lessons.</span></a></li>
+        <li><a href="examples/flower-valley-tram-enamel.html"><span class="kind">Tram</span><b>Flower Valley Tram</b><span>A Hebrew line, set right to left.</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">timetable-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/timetable-md">Source on GitHub</a>.</p>
+    <p class="more">More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

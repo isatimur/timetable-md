@@ -1,0 +1,42 @@
+# Kestrel Peak Railway: a fictional mountain rack railway, as a pocket fold-out.
+# One A4 sheet, folded into three panels: a cover, the way up, the way down.
+title: Kestrel Peak Railway
+kicker: Summer service
+theme: rail
+format: pocket
+clock: 24h
+footer: Daily from 1 May to 31 October. Timetable for a fictional railway.
+
+stops:
+  - Talbrunnen
+  - name: Alpenrose Halt
+    note: a
+  - name: Steinmatt
+    connects: Chairlift
+  - name: Gletscherblick
+    note: a
+  - Kestrel Peak
+
+notes:
+  a: Stops on request. Tell the conductor at the stop before.
+  b: Sunset train. Book a seat at the ticket office the day before.
+
+timetables:
+  - name: Up to the summit
+    days: Every day
+    trips:
+      - times: [08:00, 08:18, 08:32, 08:48, 09:05]
+        every: 60
+        until: "16:00"
+      - times: ["19:00", "19:18", "19:32", "-", "20:05"]
+        note: b
+
+  - name: Down to the valley
+    days: Every day
+    reverse: true
+    trips:
+      - times: [09:30, 09:47, 10:03, 10:17, 10:35]
+        every: 60
+        until: "17:30"
+      - times: ["20:30", "20:47", "21:03", "-", "21:35"]
+        note: b

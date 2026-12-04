@@ -1,0 +1,69 @@
+# Year 8 week timetable for a fictional school. Mode "week": days across, periods down.
+# A lesson with span: 2 takes two periods. Breaks have no lessons.
+title: Year 8, Class 8B
+kicker: Brindle Hill School · Autumn term
+mode: week
+theme: class
+clock: 24h
+footer: Bring your PE kit on Tuesday and Thursday. Lockers open at 08:30.
+
+days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+
+periods:
+  - label: Form
+    time: 08:40-08:55
+    lessons: [Form time, Form time, Form time, Form time, Assembly]
+  - label: "1"
+    time: 08:55-09:50
+    lessons:
+      - { subject: Maths, room: M3, teacher: Ms Varga }
+      - { subject: English, room: E1, teacher: Mr Adeyemi }
+      - { subject: Science, room: Lab 2, teacher: Dr Ishikawa, span: 2 }
+      - { subject: French, room: L4, teacher: Mme Laurent }
+      - { subject: History, room: H2, teacher: Mr Brandt }
+  - label: "2"
+    time: 09:50-10:45
+    lessons:
+      - { subject: English, room: E1, teacher: Mr Adeyemi }
+      - { subject: Maths, room: M3, teacher: Ms Varga }
+      - "-"
+      - { subject: Maths, room: M3, teacher: Ms Varga }
+      - { subject: Geography, room: G1, teacher: Ms Okafor }
+  - label: Break
+    time: 10:45-11:05
+    break: true
+  - label: "3"
+    time: 11:05-12:00
+    lessons:
+      - { subject: Geography, room: G1, teacher: Ms Okafor }
+      - { subject: Computing, room: IT1, teacher: Mr Haldane }
+      - { subject: English, room: E2, teacher: Mr Adeyemi }
+      - { subject: Music, room: Mu1, teacher: Ms Petrova }
+      - { subject: Art, room: A1, teacher: Ms Lindqvist, span: 2 }
+  - label: "4"
+    time: 12:00-12:55
+    lessons:
+      - { subject: Science, room: Lab 2, teacher: Dr Ishikawa }
+      - { subject: History, room: H2, teacher: Mr Brandt }
+      - { subject: French, room: L4, teacher: Mme Laurent }
+      - { subject: Computing, room: IT1, teacher: Mr Haldane }
+      - "-"
+  - label: Lunch
+    time: 12:55-13:40
+    break: true
+  - label: "5"
+    time: 13:40-14:35
+    lessons:
+      - { subject: Drama, room: Hall, teacher: Ms Petrova }
+      - { subject: PE, room: Gym, teacher: Mr Quist }
+      - { subject: Maths, room: M3, teacher: Ms Varga }
+      - { subject: PE, room: Gym, teacher: Mr Quist, span: 2 }
+      - { subject: Science, room: Lab 2, teacher: Dr Ishikawa }
+  - label: "6"
+    time: 14:35-15:30
+    lessons:
+      - { subject: PSHE, room: E1, teacher: Mr Adeyemi }
+      - "-"
+      - { subject: Geography, room: G1, teacher: Ms Okafor }
+      - "-"
+      - { subject: English, room: E1, teacher: Mr Adeyemi }

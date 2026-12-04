@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "timetable-md",
+  "displayName": "Timetable MD",
+  "version": "0.1.0",
+  "description": "Turn a list of stops and times into a timetable people can read at a glance. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/timetable-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/timetable-md/",
+  "repository": "https://github.com/isatimur/timetable-md",
+  "license": "MIT",
+  "keywords": ["timetable", "schedule", "printable", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

@@ -1,0 +1,66 @@
+# Selkie Island Ferry: a fictional winter timetable.
+# Times are 24-hour text. "-" means the boat does not call. ^a points to footnote a.
+title: Selkie Island Ferry
+kicker: Winter timetable
+theme: harbour
+clock: 12h
+lang: en
+footer: Timetable changes in bad weather. Ask at the pier office or call 01632 960 410.
+
+stops:
+  - Port Selkie
+  - name: Skerry Rock
+    note: a
+  - Brae Head
+  - name: Cormorant Bay
+    connects: Island bus 4
+  - North Landing
+
+notes:
+  a: Calls on request. Tell the crew when you board, or wave from the jetty.
+  b: Saturdays only.
+  c: Bicycles and prams travel free. Space is limited, so board early.
+
+timetables:
+  - name: To North Landing
+    days: Monday to Saturday
+    note: c
+    trips:
+      - [07:10, "-", 07:40, 08:00, 08:15]
+      - [08:30, 08:45^a, 09:00, 09:20, 09:35]
+      - times: [10:00, 10:15^a, 10:30, 10:50, 11:05]
+        every: 60
+        until: "16:00"
+      - [17:30, 17:45^a, 18:00, 18:20, 18:35]
+      - times: [21:00, "-", 21:30, 21:50, 22:05]
+        note: b
+
+  - name: To Port Selkie
+    days: Monday to Saturday
+    reverse: true
+    trips:
+      - [07:40, 07:55, 08:15, "-", 08:30]
+      - [09:10, 09:25, 09:45, 10:00^a, 10:15]
+      - times: [10:50, 11:05, 11:25, 11:40^a, 11:55]
+        every: 60
+        until: "16:50"
+      - [18:10, 18:25, 18:45, 19:00^a, 19:15]
+      - times: [21:30, 21:45, 22:05, "-", 22:20]
+        note: b
+
+  - name: To North Landing
+    days: Sundays and bank holidays
+    trips:
+      - [09:30, "-", 10:00, 10:20, 10:35]
+      - times: [12:00, 12:15^a, 12:30, 12:50, 13:05]
+        every: 120
+        until: "16:00"
+
+  - name: To Port Selkie
+    days: Sundays and bank holidays
+    reverse: true
+    trips:
+      - [10:50, 11:05, 11:25, "-", 11:40]
+      - times: [13:20, 13:35, 13:55, 14:10^a, 14:25]
+        every: 120
+        until: "17:20"

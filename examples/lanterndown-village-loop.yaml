@@ -1,0 +1,45 @@
+# Lanterndown village bus: a fictional circular route.
+# The last stop repeats the first, so the diagram closes the loop.
+title: Lanterndown Village Bus
+kicker: Route 12
+theme: village
+clock: 12h
+loop: true
+footer: No buses on Sundays or bank holidays. Ring the bell once, a stop before yours.
+
+stops:
+  - The Green
+  - Mill Lane
+  - Church Corner
+  - name: Hillside Farm Shop
+    note: a
+  - School Gate
+  - Village Hall
+  - name: Post Office
+    connects: Coach to the market town
+  - The Green
+
+notes:
+  a: Request stop. Ring the bell, or wave to the driver.
+  b: School days only.
+  c: The Thursday bus waits at the Post Office for the coach.
+
+timetables:
+  - name: Monday to Friday
+    days: Clockwise, once an hour
+    trips:
+      - times: [07:30, 07:34, 07:38, 07:43^a, 07:47^b, 07:51, 07:55, 07:59]
+        label: School
+      - times: [09:10, 09:14, 09:18, 09:23^a, 09:27, 09:31, 09:35, 09:39]
+        every: 60
+        until: "15:10"
+      - times: [16:10, 16:14, 16:18, 16:23^a, 16:27^b, 16:31, 16:35, 16:39]
+        label: School
+
+  - name: Saturday
+    days: Clockwise, every two hours
+    note: c
+    trips:
+      - times: [08:10, 08:14, 08:18, 08:23^a, 08:27, 08:31, 08:35, 08:39]
+        every: 120
+        until: "16:10"

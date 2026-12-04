@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Timetable MD",
+      "description": "Turn a list of stops and times into a timetable people can read at a glance.",
+      "skills": ["timetable-md"]
+    }
+  ]
+}
