@@ -1,7 +1,7 @@
 /* timetable-md site: a station departure board. Charcoal and amber for the board,
    pale sage paper for the sections that hold real printed output. */
 :root{
-  --board:#0d1210;--board-2:#151c19;--chalk:#eee9dc;--amber:#ffb21e;--amber-deep:#9a6200;
+  --board:#0d1210;--board-2:#151c19;--chalk:#eee9dc;--amber:#ffb21e;--amber-deep:#7d5000;
   --paper:#eceee9;--ink:#0f1512;--muted:#4a544f;--rule:#c7cdc6;--mint:#8fd9c4;
   --sign:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --text:"Barlow","Helvetica Neue",Arial,sans-serif;
@@ -10,7 +10,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:400 18px/1.55 var(--text);color:var(--ink);background:var(--paper)}
+body{font:400 18px/1.55 var(--text);color:var(--ink);background:var(--paper);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>.foot{margin-top:auto}
+::selection{background:var(--amber);color:var(--board)}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 ul,ol{list-style:none}
@@ -27,11 +31,12 @@ code,pre{font-family:var(--mono)}
 /* top bar */
 .top{background:var(--board);color:var(--chalk);border-bottom:1px solid #263029}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;flex-wrap:wrap}
-.wordmark{font:700 24px/1 var(--sign);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.wordmark{min-height:44px;font:700 24px/1 var(--sign);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
 .wordmark::before{content:"";width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--board) 0 5px,var(--amber) 5.5px 9px,var(--board) 9.5px 11px,var(--amber) 11.5px)}
 .nav{display:flex;gap:6px 26px;flex-wrap:wrap;font:600 16px/1 var(--sign);letter-spacing:.12em;text-transform:uppercase}
-.nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:0;border-bottom:2px solid transparent}
 .nav a:hover{border-color:var(--amber)}
+.nav a:active{color:var(--amber)}
 
 /* hero: the board */
 .hero{background:var(--board);color:var(--chalk);overflow:hidden;position:relative}
@@ -44,7 +49,10 @@ code,pre{font-family:var(--mono)}
 .lede{font-size:21px;max-width:34em;color:#cfd3c9;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .btn{display:inline-block;background:var(--amber);color:var(--board);font:700 19px/1 var(--sign);letter-spacing:.1em;text-transform:uppercase;padding:16px 26px;text-decoration:none;border-radius:3px;border:2px solid var(--amber)}
+.btn{min-height:48px}
 .btn:hover{background:#ffc652}
+.btn:active{transform:translateY(1px);background:#e69d0c}
+.btn-quiet:active{background:#263029}
 .btn-quiet{background:transparent;color:var(--chalk);border-color:#56635b}
 .btn-quiet:hover{background:#1c2622;border-color:var(--chalk)}
 .one-liner code{display:inline-block;background:var(--board-2);border:1px solid #2c3832;padding:10px 14px;font-size:15px;color:var(--mint);border-radius:3px;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -120,7 +128,7 @@ section{padding:84px 0}
 .foot .more{grid-column:1/-1}
 
 /* 404 */
-.lost{background:var(--board);color:var(--chalk);padding:110px 0 130px;min-height:60vh}
+.lost{background:var(--board);color:var(--chalk);padding:110px 0 130px;flex:1 0 auto}
 .lost h1{font-size:clamp(46px,7vw,96px);font-weight:800;margin-bottom:22px}
 
 @media (max-width:980px){
@@ -136,7 +144,8 @@ section{padding:84px 0}
   .hero-art{aspect-ratio:1/.8}
   .code{font-size:12px}
   .hero-art .h3{display:none}
-  .hero-art .h1{width:78%}
+  .hero-art .h1{width:78%;left:0}
+  .lost{padding:64px 0 80px}
   .hero-art .h2{width:70%;top:30%}
   .nav{gap:4px 18px}
   .ticker ul{justify-content:flex-start}

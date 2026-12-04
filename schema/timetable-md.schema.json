@@ -31,7 +31,8 @@
         "every": { "type": "string", "maxLength": 80, "description": "Use {n} for the minutes." },
         "notes": { "type": "string", "maxLength": 80 },
         "contents": { "type": "string", "maxLength": 80 },
-        "part": { "type": "string", "maxLength": 80, "description": "Use {i} and {n}." }
+        "part": { "type": "string", "maxLength": 80, "description": "Use {i} and {n}." },
+        "minutes": { "type": "string", "maxLength": 80, "description": "Heading of the running-time panel on a pocket fold-out." }
       }
     },
     "loop": { "type": "boolean", "default": false, "description": "Route mode: a circular line. Repeat the first stop at the end." },

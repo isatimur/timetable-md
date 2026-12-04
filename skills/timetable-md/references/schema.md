@@ -16,7 +16,7 @@ The file is YAML (`.yaml`, `.yml`) or JSON (`.json`). The machine-readable schem
 | `format` | `sheet` or `pocket` | `pocket` is a three-panel fold-out on one sideways sheet. Route mode. |
 | `clock` | `24h` or `12h` | `12h` shows `7:10` and sets PM times in bold. |
 | `lang` | language tag | `ar`, `he`, `fa`, `ur` set the page right to left. |
-| `labels` | map | Override `every`, `notes`, `contents`, `part`. `{n}`, `{i}` are slots. |
+| `labels` | map | Override `every`, `notes`, `contents`, `part`, `minutes`. `{n}`, `{i}` are slots. |
 
 ## Route mode
 

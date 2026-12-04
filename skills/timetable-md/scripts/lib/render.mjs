@@ -113,11 +113,12 @@ ol,ul{list-style:none}
 .panel+.panel::before,.panel+.panel::after{content:"";position:absolute;inset-inline-start:0;width:0;height:3.5mm;border-inline-start:.25mm solid rgba(0,0,0,.45)}
 .panel+.panel::before{top:0}
 .panel+.panel::after{bottom:0}
+.runs .st .min{flex:none;font-variant-numeric:tabular-nums lining-nums;font-weight:700;color:var(--muted)}
 .contents{margin-top:1.2em;font-size:.9em}
 .contents h3{font-size:.95em;margin-bottom:.4em}
 .contents li{padding:.3em 0;border-top:.2mm solid var(--rule)}
 .contents li strong{font-weight:700;display:block}
-.contents li span{color:var(--muted)}
+.contents li span{display:block;color:var(--muted)}
 /* preview */
 .previews{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;align-items:flex-start}
 .preview{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -266,17 +267,36 @@ function chunkCols(cols, cap) {
       i += 2;
     } else groups.push([cols[i]]);
   }
-  const chunks = [];
-  let cur = [];
-  for (const g of groups) {
-    if (cur.length && cur.length + g.length > cap) {
-      chunks.push(cur);
-      cur = [];
+  // Pack greedily at a size limit.
+  const pack = (limit) => {
+    const chunks = [];
+    let cur = [];
+    for (const g of groups) {
+      if (cur.length && cur.length + g.length > limit) {
+        chunks.push(cur);
+        cur = [];
+      }
+      cur.push(...g);
     }
-    cur.push(...g);
-  }
-  if (cur.length) chunks.push(cur);
-  return chunks;
+    if (cur.length) chunks.push(cur);
+    return chunks;
+  };
+  // Keep the fewest panels, then the smallest limit that still gives that count,
+  // so the last panel is not left with a single column.
+  const fewest = pack(cap).length;
+  let limit = Math.max(cap, ...groups.map((g) => g.length));
+  while (limit > 1 && pack(limit - 1).length === fewest) limit--;
+  return pack(limit);
+}
+
+/** Minutes from the first stop to each stop, read off the first trip that calls at most stops. */
+function runningTimes(table) {
+  const trips = table.cols.filter((c) => c.kind === 'trip');
+  let best = null;
+  for (const c of trips) if (!best || c.cells.filter(Boolean).length > best.cells.filter(Boolean).length) best = c;
+  if (!best || best.cells.filter(Boolean).length < 3) return null;
+  const start = best.cells.find(Boolean).min;
+  return best.cells.map((cell) => (cell ? cell.min - start : null));
 }
 
 /** The panels of a pocket fold-out, in reading order. */
@@ -286,6 +306,11 @@ export function pocketPanels(model) {
     const longest = Math.max(0, ...table.stops.map((s) => [...s.name].length));
     const chunks = chunkCols(table.cols, longest > 12 ? 4 : 5);
     chunks.forEach((cols, i) => panels.push({ type: 'table', table, cols, part: chunks.length > 1 ? { i: i + 1, n: chunks.length } : null }));
+  }
+  // A spare slot carries the running times of the first table instead of sitting empty.
+  if (panels.length % POCKET_PANELS) {
+    const table = model.tables.find((t) => runningTimes(t));
+    if (table) panels.push({ type: 'route', table, times: runningTimes(table) });
   }
   while (panels.length % POCKET_PANELS) panels.push({ type: 'blank' });
   return panels;
@@ -298,9 +323,14 @@ function pocketSheets(model, cls, size, L) {
     let inner = '';
     if (p.type === 'cover') {
       const contents = model.tables
-        .map((t) => `<li><strong dir="auto">${esc(t.name)}</strong>${t.days ? `<span dir="auto">${esc(t.days)}</span>` : ''}</li>`)
+        .map((t) => `<li><strong dir="auto">${esc(t.name)}</strong>${t.days ? `<span dir="auto">${esc(t.days)}</span>` : ''}${t.direction ? `<span dir="auto">${esc(t.direction)}</span>` : ''}</li>`)
         .join('');
       inner = `${headHtml(model, stripHtml(model, stops, { vertical: true }))}<div class="contents"><h3>${esc(L.contents)}</h3><ul>${contents}</ul></div>`;
+    } else if (p.type === 'route') {
+      const items = p.table.stops
+        .map((s, i) => `<li class="st${s.connects ? ' ic' : ''}"><i class="dot"></i><span class="nm" dir="auto">${esc(s.name)}</span><span class="min">${p.times[i] === null ? '–' : p.times[i]}</span></li>`)
+        .join('');
+      inner = `<header class="tbl-hd"><h2 class="tbl-name" dir="auto">${esc(L.minutes)}</h2>${p.table.direction ? `<p class="tbl-dir" dir="auto">${esc(p.table.direction)}</p>` : ''}</header><ol class="strip v runs${model.loop ? ' loop' : ''}" style="--n:${p.table.stops.length}">${items}</ol>`;
     } else if (p.type === 'table') {
       inner = `<section class="tbl">${sectionHead(p.table, p.part, L)}<div class="tt-wrap">${tableHtml(model, p.table, p.cols, L)}</div></section>${notesHtml(model, L, lettersOf(p.table, p.cols))}`;
     }
