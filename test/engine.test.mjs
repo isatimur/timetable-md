@@ -313,6 +313,13 @@ test('pocket fold-out: a cover, then panels of at most five columns, padded to t
   const ferryPanels = pocketPanels(ferry);
   for (const p of ferryPanels.filter((x) => x.type === 'table')) assert.ok(p.cols.length <= 5);
   assert.ok(ferryPanels.some((p) => p.part), 'a long table continues on a second panel');
+  // The last panel of a table is not left with a lone column, and a spare slot is not blank.
+  const tram = normalize(load('flower-valley-tram.yaml')).model;
+  const tramPanels = pocketPanels(tram);
+  const first = tramPanels.filter((p) => p.type === 'table' && p.table === tram.tables[0]);
+  assert.deepEqual(first.map((p) => p.cols.length), [2, 4]);
+  assert.equal(tramPanels.at(-1).type, 'route');
+  assert.equal(tramPanels.filter((p) => p.type === 'blank').length, 0);
 });
 
 test('preview: one sheet per theme, with labels', () => {
@@ -345,7 +352,7 @@ test('right-to-left and non-Latin text', () => {
   assert.match(labels, /ثم كل 30 دقيقة حتى/);
   const he = renderDoc(load('flower-valley-tram.yaml'));
   assert.match(he, /<html lang="he" dir="rtl"/);
-  assert.match(he, /ואז כל 15 דקות עד/);
+  assert.match(he, /ובהמשך כל 15 דקות עד/);
   const cjk = renderDoc({ title: '路線バス', kicker: 'Расписание', stops: ['駅前', 'São João'], timetables: [{ name: '平日', trips: [['07:10', '07:20']] }] });
   assert.match(cjk, /路線バス/);
   assert.match(cjk, /São João/);
