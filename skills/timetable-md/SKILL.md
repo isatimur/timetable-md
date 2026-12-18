@@ -110,3 +110,11 @@ Tell the user the output path, the theme, the paper and any warnings. Keep it sh
 - **A trip has the wrong number of times.** Write one entry for each stop. Use `"-"` where the vehicle does not call.
 - **Text looks small.** The table is wide, so the type shrank to fit. Use `--orientation landscape`, or split the trips into two timetables.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts.
+
+## Related skills
+
+When the job grows past timetable-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/timetable-md.
+
+- `calendar-md`, when the dates need a calendar: `/plugin install calendar-md@artifacts`
+- `itinerary-md`, when the times are part of a trip: `/plugin install itinerary-md@artifacts`
+- `sign-md`, when the timetable goes on a stop sign: `/plugin install sign-md@artifacts`
